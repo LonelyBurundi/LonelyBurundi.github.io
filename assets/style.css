@@ -1,7 +1,7 @@
 @font-face{font-family:Shrikhand;src:url(fonts/shrikhand-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--ink:#181338;--cream:#fff6e0;--red:#c81f39;--yellow:#ffc425;--indigo:#1d2464;--pad:clamp(18px,4vw,60px)}
+:root{color-scheme:light;--ink:#181338;--cream:#fff6e0;--red:#c81f39;--yellow:#ffc425;--indigo:#1d2464;--pad:clamp(18px,4vw,60px);--least:560px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-snap-type:y proximity;background:var(--ink)}
 body{margin:0;font:500 17px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:clip}
@@ -13,15 +13,17 @@ button,.go{font:700 16px/1 Figtree,system-ui,sans-serif;min-height:46px;padding:
 .skip{position:fixed;left:-999px;z-index:20;background:#fff;padding:14px}.skip:focus{left:8px;top:8px}
 
 header{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:8px var(--pad);transition:color .3s}
-header a{text-decoration:none;font-weight:700;padding:12px 0;display:inline-block}
+header a{white-space:nowrap;text-decoration:none;font-weight:700;padding:12px 0;display:inline-block}
 header .name{font-weight:400;font-size:23px}
 header nav{display:flex;gap:22px}
 header.dark{color:var(--cream)}
 header.solid{background:var(--ink);color:var(--cream)}
 
-#stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#f5859b}
+#stage{position:sticky;top:0;height:100vh;height:100dvh;min-height:var(--least);overflow:hidden;background:#f5859b}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mark{position:absolute;left:0;width:1px;height:100vh;height:100svh;scroll-snap-align:start;pointer-events:none}
+.mark,.step-size{position:absolute;left:0;width:1px;height:100vh;height:100svh;min-height:var(--least);pointer-events:none}
+.step-size{visibility:hidden}
+.mark{scroll-snap-align:start;min-height:0}
 #road{position:relative}
 article{position:absolute;inset:0;pointer-events:none;will-change:transform}
 article[data-tone=dark]{color:var(--cream)}
@@ -90,21 +92,40 @@ footer{background:var(--indigo);color:var(--cream);padding:34px var(--pad);displ
 footer .name{font-size:29px;text-decoration:none;padding:8px 0}footer p{max-width:34em}
 
 @media(max-aspect-ratio:1/1){
+  :root{--least:440px}
   .say{width:auto;right:var(--pad);top:64px}
-  .say h1{font-size:clamp(38px,min(11.4vw,8vh),88px)}
-  .say h2{font-size:clamp(32px,min(9.4vw,6vh),74px)}
-  .say h2.long{font-size:clamp(25px,min(7.2vw,4.4vh),56px)}
+  .say h1{font-size:clamp(34px,min(11.4vw,6.6svh),88px)}
+  .say h2{font-size:clamp(32px,min(9.4vw,6svh),74px)}
+  .say h2.long{font-size:clamp(25px,min(7.2vw,4.4svh),56px)}
   .say p{font-size:clamp(16px,2.3vw,21px);line-height:1.35;margin-top:10px}
   .do{margin-top:12px}
 }
 @media(max-width:760px){
-  header .name{font-size:20px}header nav{gap:16px}header a{font-size:16px}
+  header .name{font-size:20px}header nav{gap:4px;margin-right:-8px}header a{font-size:16px}header nav a{padding:12px 8px}
   .pin-label>*{font-size:0;line-height:1.1;padding:7px 10px;border-radius:9px}.pin-label b{font-size:14px}.pin-label.water>*{font-size:14px}.pin-label i{display:none}
+  .pin-label a::after{content:"";position:absolute;inset:-9px -4px}
   .pin-label.left>*{right:auto;left:-44px;margin-top:-40px}.pin-label.kib>*{left:22px;margin-top:-14px}.pin-label.ruv>*{left:auto;right:-34px;margin-top:-52px}.pin-label.bujumbura>*{margin-top:2px}
-  .info{top:auto;max-height:84%;border-top:0;padding:26px 20px 34px;border-radius:20px 20px 0 0}
+  .info{overscroll-behavior:contain;top:auto;max-height:84%;border-top:0;padding:26px 20px 34px;border-radius:20px 20px 0 0}
   #step a{font-size:15px;padding:10px 15px;max-width:48vw}
-  #list{columns:1}.lead,.facts{grid-template-columns:minmax(0,1fr)}
+  #list{columns:1}#list a{padding:10px 0}
+  .lab{font-size:32px}.lab .far{font-size:25px}
+  .lead,.facts{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:480px){header .more{display:none}}
+@media(max-width:359px){.pin-label.right{--gap:18px}.pin-label.water>*{font-size:12px;margin-top:-12px}header .name{font-size:19px}.how,.add{padding:0 15px}}
+@media(max-aspect-ratio:1/1) and (max-height:500px){.say{top:56px}.say h1{font-size:30px}.say h2{font-size:27px}.say h2.long{font-size:21px}.say p{font-size:15px;margin-top:8px}}
+/* a phone held sideways */
+@media(orientation:landscape) and (max-height:500px){
+  :root{--least:300px}
+  .say{top:52px;width:47vw}
+  .say h1{font-size:28px}.say h2{font-size:27px}.say h2.long{font-size:21px}
+  .say p{font-size:15px;line-height:1.35;margin-top:8px}.do{margin-top:12px}
+  #step{justify-content:flex-end;bottom:12px}
+  .info{top:0;bottom:0;max-height:none;width:min(480px,62%);border-radius:0;border-top:56px solid var(--cream);padding:4px 24px 34px}
+  .info h3{font-size:27px}
+  .pin-label.water{display:none}
 }
 @media(min-width:761px) and (max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px),(orientation:landscape) and (max-height:500px){header.open nav{color:var(--ink)}}
 /* without script: a plain, readable page */
 html:not(.js) #stage{position:static;height:auto;overflow:visible}html:not(.js) article,html:not(.js) .say,html:not(.js) .info{position:static;display:block;width:auto;pointer-events:auto}html:not(.js) article{padding:80px var(--pad) 0;color:var(--ink)}html:not(.js) .pin-label,html:not(.js) .pin-label>*{position:static;width:auto;height:auto;transform:none;margin:8px 0}html:not(.js) button,html:not(.js) #step,html:not(.js) canvas{display:none!important}html:not(.js) .info{padding:16px 0}

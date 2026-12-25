@@ -123,13 +123,14 @@ const GEO = {
 };
 const geo = (lon, lat) => [(lon - 28.75) * 998.24, (-2.25 - lat) * 1000];
 /* where the map of Burundi sits on the screen; site.js uses it to place the labels */
-function fitMap(W, H) { const wide = W > H, k = wide ? Math.min(H * .84 / 2190, W * .5 / 1900) : Math.min(W * .94 / 1900, H * .56 / 2190); return { k, x: wide ? W * .71 - 1180 * k : W * .5 - 1170 * k, y: wide ? H * .09 : H * .93 - 2230 * k }; }
+/* foot: where the words above the drawing end, so upright screens can start the picture below them */
+function fitMap(W, H, foot = 0) { const wide = W > H, k = wide ? Math.min(H * .84 / 2190, W * .5 / 1900) : Math.min(W * .94 / 1900, H * .56 / 2190, (H * .95 - foot - 14) / 2190); return { k, x: wide ? W * .71 - 1180 * k : W * .5 - 1170 * k, y: wide ? H * .09 : Math.max(foot + 14 - 40 * k, H * .93 - 2230 * k) }; }
 
 /* ---------- the places ---------- */
 /* s: W,H scene size, u drawing unit, wide (landscape), t seconds, px/py pointer, on 0..1 pointer presence */
 const SCENES = {
   hero(s) {
-    const { W, H, u, t } = s, sx = W * (s.wide ? .745 : .5), sy = H * (s.wide ? .5 : .63), R = Math.min(W * (s.wide ? .185 : .42), H * .36);
+    const { W, H, u, t } = s, sx = W * (s.wide ? .745 : .5), sy = H * (s.wide ? .5 : .75), R = s.wide ? Math.min(W * .185, H * .36) : Math.max(W * .12, Math.min(W * .4, (sy - s.foot - 4) / 1.2)); /* upright: the sun rises below the words */
     at(sx, sy, 1, () => { for (let i = 0; i < 28; i++) at(0, 0, 1, () => poly([[-R*.045,-R*1.05],[0,-R*(1.2 + near(s, sx + Math.sin(i/28*TAU)*R*1.2, sy - Math.cos(i/28*TAU)*R*1.2, R)*.28)],[R*.045,-R*1.05]], i % 2 ? C.red : C.yellow), i / 28 * TAU + t * .03); });
     circ(sx, sy, R, PAT.sun);
     const hy = H * (s.wide ? .66 : .74);
@@ -143,11 +144,11 @@ const SCENES = {
     }
     hill(s, [[-.03,.86],[.12,.84],[.3,.93],[.5,1.0],[.74,.96],[1.05,.88]], PAT.green);
     palm(W * .05, H * .9, u / 58, .25 + Math.sin(t) * .04); if (s.wide) palm(W * .955, H * .94, u / 46, -.35 + Math.sin(t + 1) * .04);
-    for (let i = 0; i < 6; i++) bird(sx - R + i * R * .3 + Math.sin(t * .3) * 20, sy - R * .55 - Math.abs(i - 2.5) * -9, u / 75, t * 5 + i, C.ink);
+    for (let i = 0; i < 6; i++) bird(sx - R + i * R * .3 + Math.sin(t * .3) * 20, sy - R * (s.wide ? .55 : .7) - Math.abs(i - 2.5) * -9, u / 75, t * 5 + i, C.ink);
     ripples(s, hy, C.cream);
   },
   map(s) {
-    const { W, H, u, t } = s, m = fitMap(W, H), k = m.k, P = (lon, lat) => { const g = geo(lon, lat); return [m.x + g[0] * k, m.y + g[1] * k]; };
+    const { W, H, u, t } = s, m = fitMap(W, H, s.foot), k = m.k, P = (lon, lat) => { const g = geo(lon, lat); return [m.x + g[0] * k, m.y + g[1] * k]; };
     const path = MAPS(), z = 1000 * k, fill = (p, f, dy = 0) => { c.save(); c.translate(m.x, m.y + dy); c.scale(k, k); c.fillStyle = f; c.fill(p); c.restore(); };
     const stroke = (p, f, w) => { c.save(); c.translate(m.x, m.y); c.scale(k, k); c.strokeStyle = f; c.lineWidth = w / k; c.lineCap = c.lineJoin = 'round'; c.stroke(p); c.restore(); };
     c.fillStyle = PAT.night; c.fillRect(-2, -2, W + 4, H + 4);
@@ -170,7 +171,7 @@ const SCENES = {
     for (const [a, b, i] of [[30.23,-3.21,1],[30.4,-3.1,2],[30.47,-2.97,3]]) { const [x, y, g] = grow(a, b); i === 2 ? antelope(x, y, z / 1150 * g) : tree(x, y, z / 1500 * g); }
     { const [x, y, g] = grow(29.361, -3.382), q = z / 520 * g; circ(x, y, z * (.075 + .012 * Math.sin(t * 2)), '#ffc42566'); for (const [dx, w, h, f] of [[-26,15,30,C.cream],[-11,14,48,C.red],[3,15,38,C.yellow],[18,13,26,C.pink]]) { box(x + dx * q, y - h * q, w * q, h * q, 1, f); for (let j = 0; j < 3; j++) box(x + (dx + 4) * q, y - (h - 5 - j * 8) * q, (w - 8) * q, 3.5 * q, 0, C.indigo); } }
     { const [x, y, g] = grow(29.8395, -3.913), q = z / 480 * g; line(Array.from({ length: 9 }, (_, i) => [x + (4 + i * 5) * q, y - i * 3.4 * q + Math.sin(i * 1.3 - t * 2) * 2.5 * q]), '#7fd9d6', 4 * q); poly([[x-24*q,y],[x,y-42*q],[x+6*q,y]], C.cream); poly([[x+6*q,y],[x,y-42*q],[x+24*q,y-3*q]], '#c99b63'); for (let i = 1; i < 4; i++) line([[x-24*q*(1-i/4)+1,y-42*q*i/4],[x+6*q*(1-i/4),y-42*q*i/4]], '#c99b63', 1.3); }
-    { const a = s.wide ? H * .3 / 740 : H * .15 / 740, ax = W * .045 + 190 * a, ay = s.wide ? H * .66 : H * .33 + 370 * a; /* where Burundi is in Africa */
+    { const a = s.wide ? H * .3 / 740 : H * .12 / 740, ax = W * .045 + 190 * a, ay = s.wide ? H * .66 : Math.max(H * .33, s.foot + 8) + 370 * a; /* where Burundi is in Africa */
       c.save(); c.translate(ax, ay); c.scale(a, a); c.fillStyle = c.strokeStyle = C.orange; c.lineWidth = 3; c.fill(path.africa); c.stroke(path.africa); c.restore();
       const bx = ax + 299 * a, by = ay + 34 * a, q = (t * .5) % 1; c.strokeStyle = C.cream; c.lineWidth = 2; c.globalAlpha = 1 - q; c.beginPath(); c.arc(bx, by, 5 + q * 22, 0, TAU); c.stroke(); c.globalAlpha = 1; circ(bx, by, s.wide ? 7 : 5, C.cream); circ(bx, by, s.wide ? 4.5 : 3, C.red); }
     ripples(s, H * 2, C.cream);
