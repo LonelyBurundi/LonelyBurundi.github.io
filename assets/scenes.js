@@ -148,8 +148,8 @@ const SCENES = {
 
   /* a canyon seen along its floor: the river and both walls follow the same bends, painted from far to near */
   ntahangwa(s) {
-    const { W, H, u, t } = s, vx = W * (s.wide ? .7 : .56), y0 = H * (s.wide ? .47 : .5), D = H - y0, k = s.wide ? 1 : .62;
-    hill(s, s.wide ? [[-.02,.5],[.3,.47],[.52,.4],[.7,.36],[.86,.4],[1.03,.35]] : [[-.02,.5],[.3,.45],[.6,.47],[1.03,.43]], PAT.hillFar);
+    const { W, H, u, t } = s, vx = W * (s.wide ? .7 : .56), y0 = H * (s.wide ? .53 : .5), D = H - y0, k = s.wide ? 1 : .62;
+    hill(s, s.wide ? [[-.02,.58],[.36,.54],[.55,.46],[.72,.42],[.88,.46],[1.03,.41]] : [[-.02,.5],[.3,.45],[.6,.47],[1.03,.43]], PAT.hillFar);
     const bend = d => Math.sin(5.6 * Math.log(d + .1) + 2.6), mid = d => vx - W * (s.wide ? .1 : .04) * d + bend(d) * D * (.03 + .3 * k * d), half = d => D * (.035 + .56 * k * d), riv = d => mid(d) + bend(d) * half(d) * .55, rw = d => D * (.014 + .17 * k * d);
     const y = d => y0 + D * d, up = d => D * (.035 + .36 * d), out = d => D * (.02 + .3 * k * d);
     const N = 84, ds = Array.from({ length: N + 1 }, (_, i) => .015 * Math.pow(150, i / N)), items = [];
