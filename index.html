@@ -1,21 +1,296 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>River Observatory</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lonely Burundi</title>
+<meta name="claude:search" content="An illustrated travel website about unconventional things to see and do in and around Bujumbura, Burundi. Visitors scroll sideways through fifteen drawn places, open practical details for each, and collect a trip list. Bright cut-paper scenes filled with printed-cloth patterns, from sunrise to night.">
+<meta name="description" content="Fifteen unconventional things to see and do in and around Bujumbura, Burundi: a 6 am run in Kiriri, the Ntahangwa riverbed, cangacanga rides, hippos on the Rusizi, tea and forest at Teza. With practical travel information.">
+<meta property="og:title" content="Lonely Burundi">
+<meta property="og:description" content="Fifteen unconventional things to see and do in and around Bujumbura.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css?v=1">
 </head>
-
 <body>
-  <main>
-    <h1>River Observatory</h1>
-    <p>Understanding our rivers, together.</p>
-    <p>
-      We bring communities and researchers together
-      to monitor water quality and protect local rivers.
-    </p>
-    <a href="mailto:hello@example.org">Contact us</a>
-  </main>
+<a class="skip" href="#plan">Skip to trip planning</a>
+<header><a class="name" href="#top">Lonely Burundi</a><nav><a href="#places">Places</a><a href="#plan">Plan a trip</a></nav></header>
+<main>
+  <section id="road" aria-label="Things to see and do">
+    <div id="stage">
+    <canvas aria-hidden="true"></canvas>
+    <!-- One article per place, in order. To add one, copy an article, give it a new id, and point data-scene at a drawing in assets/scenes.js -->
+    <article id="top" data-scene="hero" data-tone="light" data-short="Start">
+      <div class="say">
+        <h1>Burundi, the way people live it</h1>
+        <p>Run at dawn with hundreds of strangers. Squeeze into a shared taxi. Wait for a hippo to look up. Fifteen things to see and do in and around Bujumbura.</p>
+        <div class="do"><a class="go" href="#kiriri">Start at 6 am</a></div>
+      </div>
+    </article>
+
+    <article id="kiriri" data-scene="kiriri" data-tone="light" data-short="Kiriri run">
+      <div class="say">
+        <h2>Run up Kiriri at 6 am</h2>
+        <p>At first light, hundreds of people run, march and stretch their way up the hill above Bujumbura. Join them at any pace.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="kiriri-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="kiriri-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Run up Kiriri at 6 am</h3>
+        <p class="area">Kiriri, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>Kiriri is the hillside district above the city centre. The road climbs steadily and Lake Tanganyika opens out behind you.</dd></div><div><dt>When</dt><dd>Be there at 6 am. Sunrise is at about 6 am all year round.</dd></div><div><dt>Take</dt><dd>Light clothes, water, and as little as possible in your pockets.</dd></div><div><dt>Say</dt><dd>Mwaramutse. It means good morning.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="ntahangwa" data-scene="ntahangwa" data-tone="light" data-short="Riverbed">
+      <div class="say">
+        <h2>Walk the Ntahangwa riverbed</h2>
+        <p>A river has cut a deep gully through the middle of the city. Down on its bed, people dig out sand and stone to build Bujumbura.</p>
+        <p class="warn"><b>Before you go</b> Stay out of the riverbed if it is raining in the hills. The water rises fast and the banks collapse.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="ntahangwa-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="ntahangwa-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Walk the Ntahangwa riverbed</h3>
+        <p class="area">Ntahangwa river, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>The Ntahangwa runs down from the hills and through the city to the lake.</dd></div><div><dt>How</dt><dd>Go with someone from the neighbourhood who knows the way in and out. Wear shoes that can get wet.</dd></div><div><dt>When</dt><dd>The dry season, from June to September, is the safest time for it.</dd></div><div><dt>Know</dt><dd>People are at work here. Ask before you take a picture. Sand and stone extraction and erosion have put homes on the banks at risk.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="market" data-scene="centre" data-tone="light" data-short="Market">
+      <div class="say">
+        <h2>Get lost in the market</h2>
+        <p>Fruit, cloth, phones, buckets, everything. The streets of the centre become one long market beside the bus station.</p>
+        <p class="warn"><b>Before you go</b> The bus stop here was attacked with a grenade in May 2024. The US says do not travel to the former central market. <a href="https://www.gov.uk/foreign-travel-advice/burundi/regional-risks" target="_blank" rel="noopener">UK advice</a> says to consider whether you need to go.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="market-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="market-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Get lost in the market</h3>
+        <p class="area">City centre, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>In the centre, close to the bus station. The old central market burned down in January 2013 and trade spread to the streets and markets around it.</dd></div><div><dt>How</dt><dd>Go in the morning, on foot, with a Burundian friend or guide. Avoid large gatherings.</dd></div><div><dt>Take</dt><dd>Small notes. Leave your passport, camera and jewellery out of sight.</dd></div><div><dt>Say</dt><dd>Ni angahe? It means how much is it?</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="buses" data-scene="buses" data-tone="light" data-short="Buses">
+      <div class="say">
+        <h2>Catch a bus or a cangacanga</h2>
+        <p>A minibus leaves when it is full. When there is no fuel for the buses, a cangacanga steps in: a small car shared by strangers going the same way.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="buses-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="buses-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Catch a bus or a cangacanga</h3>
+        <p class="area">All over Bujumbura</p>
+        <dl><div><dt>Bus</dt><dd>Ask for your district at the bus station and pay in cash on board.</dd></div><div><dt>Cangacanga</dt><dd>A shared taxi. Ask people waiting where cars for your district stop, and agree the fare before you get in.</dd></div><div><dt>Fuel</dt><dd>Burundi has severe fuel shortages. Expect queues, long waits and fares that change. Leave plenty of time.</dd></div><div><dt>Know</dt><dd>Take only a proper seat. Cangacanga work in a legal grey area and police sometimes stop them. Avoid public transport after dark.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="lumicash" data-scene="lumicash" data-tone="light" data-short="Lumicash">
+      <div class="say">
+        <h2>Watch a Lumicash cash-out</h2>
+        <p>A phone, a code, a stack of notes. On the pavement, an agent turns mobile money into cash before you could find a bank.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="lumicash-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="lumicash-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Watch a Lumicash cash-out</h3>
+        <p class="area">Street agents, all over Bujumbura</p>
+        <dl><div><dt>What</dt><dd>Lumicash is the mobile money service of Lumitel, a Burundian phone network. People use it to send, pay and save.</dd></div><div><dt>How it works</dt><dd>The customer sends money from their phone to the agent. The agent checks the message and counts out the notes.</dd></div><div><dt>See it</dt><dd>Look for the agents at street corners, shops and markets. Go with a friend who needs to withdraw, and watch the whole exchange.</dd></div><div><dt>Know</dt><dd>Keep a polite distance from other people's phones, codes and money.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="lunch" data-scene="lunch" data-tone="light" data-short="Lunch">
+      <div class="say">
+        <h2>Eat lunch in the centre</h2>
+        <p>Rice, beans, greens, plantain, perhaps fish from the lake. Sit down where the office workers and drivers sit down.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="lunch-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="lunch-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Eat lunch in the centre</h3>
+        <p class="area">City centre, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>Pick a simple restaurant that is busy at midday.</dd></div><div><dt>Order</dt><dd>Ibiharage are beans, ubugali is a stiff cassava or maize dough, and mukeke is a fish from Lake Tanganyika.</dd></div><div><dt>Take</dt><dd>Cash in small notes. Drink bottled water and choose food that is served hot.</dd></div><div><dt>Say</dt><dd>Murakoze. It means thank you.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="supermarket" data-scene="supermarket" data-tone="light" data-short="Supermarket">
+      <div class="say">
+        <h2>Shop in a “big” supermarket</h2>
+        <p>In Burundi, a big supermarket is a small supermarket. Walk every aisle in five minutes and read a country from its shelves.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="supermarket-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="supermarket-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Shop in a “big” supermarket</h3>
+        <p class="area">Bujumbura</p>
+        <dl><div><dt>Look for</dt><dd>Burundian coffee and tea, both easy to carry home.</dd></div><div><dt>Compare</dt><dd>See what is made in Burundi, what is imported, and what is missing this week.</dd></div><div><dt>Pay</dt><dd>Bring cash. Most businesses do not take bank cards.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="landfill" data-scene="landfill" data-tone="light" data-short="Landfill">
+      <div class="say">
+        <h2>See where the city’s waste goes</h2>
+        <p>Bujumbura’s rubbish ends up in Buterere, north of the centre. People work here every day, sorting what others threw away.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="landfill-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="landfill-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>See where the city’s waste goes</h3>
+        <p class="area">Buterere, Bujumbura</p>
+        <dl><div><dt>Why go</dt><dd>It shows what a growing city consumes, and who does the work of recovering what is left.</dd></div><div><dt>How</dt><dd>Arrange the visit through someone who works there or with a local waste organisation. Ask permission at the site.</dd></div><div><dt>Take</dt><dd>Closed shoes with thick soles, a mask and water. Smoke and smell are strong.</dd></div><div><dt>Know</dt><dd>Talk to people before you think about pictures. Photograph someone only if they agree. Pay for a guide's time.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="gatumba" data-scene="gatumba" data-tone="light" data-short="Gatumba">
+      <div class="say">
+        <h2>Visit Gatumba, between river and lake</h2>
+        <p>Gatumba sits between the Rusizi river and Lake Tanganyika. Both have flooded it again and again. People leave, return and rebuild.</p>
+        <p class="warn"><b>Before you go</b> The UK advises against all travel west of the Rusizi river, towards the DR Congo border. Read <a href="https://www.gov.uk/foreign-travel-advice/burundi" target="_blank" rel="noopener">the current advice</a> first.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="gatumba-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="gatumba-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Visit Gatumba, between river and lake</h3>
+        <p class="area">Gatumba, west of Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>On the road from Bujumbura to the DR Congo border. The crossing sometimes closes at short notice.</dd></div><div><dt>What happened</dt><dd>In April 2024 the lake stood at about 777 metres above sea level, around its highest on record. Thousands of people in Gatumba fled their homes.</dd></div><div><dt>Now</dt><dd>A flood barrier about 2.5 km long was finished along the Rusizi in September 2026.</dd></div><div><dt>How</dt><dd>Go with someone from Gatumba, carry your passport, and spend money in the town. These are people's homes, so ask before entering or taking pictures.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="rusizi" data-scene="rusizi" data-tone="light" data-short="Rusizi park">
+      <div class="say">
+        <h2>Enter Rusizi National Park</h2>
+        <p>Palms, reeds, antelopes and slow brown water, about 15 km from the city. The river ends here and the lake begins.</p>
+        <p class="warn"><b>Before you go</b> The UK advises against all travel to this park because of possible armed incursions from DR Congo. Read <a href="https://www.gov.uk/foreign-travel-advice/burundi" target="_blank" rel="noopener">the current advice</a> first.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="rusizi-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="rusizi-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Enter Rusizi National Park</h3>
+        <p class="area">Rusizi National Park</p>
+        <dl><div><dt>Where</dt><dd>North-west of Bujumbura, about 30 to 45 minutes by car.</dd></div><div><dt>How</dt><dd>Go with a park guide. Pay in cash at the park office and carry your passport.</dd></div><div><dt>See</dt><dd>Hippos, sitatunga antelopes, crocodiles and many water birds.</dd></div><div><dt>When</dt><dd>June to September is driest. After heavy rain, paths can be under water.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="hippos" data-scene="hippos" data-tone="light" data-short="Hippos">
+      <div class="say">
+        <h2>Meet the hippos of the Rusizi</h2>
+        <p>First you see ears. Then eyes. Then you understand how much hippo is under the water.</p>
+        <p class="warn"><b>Before you go</b> The UK advises against all travel to the Rusizi park and west of the river. Read <a href="https://www.gov.uk/foreign-travel-advice/burundi" target="_blank" rel="noopener">the current advice</a> first.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="hippos-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="hippos-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Meet the hippos of the Rusizi</h3>
+        <p class="area">Rusizi river</p>
+        <dl><div><dt>When</dt><dd>Late afternoon. Hippos rest in the water by day and come out to graze as it gets dark.</dd></div><div><dt>How</dt><dd>Go with a park guide and watch from the place they choose.</dd></div><div><dt>Keep safe</dt><dd>Stay well back from the bank. Never stand between a hippo and the water. Leave before dark.</dd></div><div><dt>Also here</dt><dd>Crocodiles. Keep out of the water.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="intwari" data-scene="intwari" data-tone="light" data-short="Stadium">
+      <div class="say">
+        <h2>Watch a match at Intwari stadium</h2>
+        <p>Buy a ticket, find a seat, pick a side. By the first goal you will have friends.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="intwari-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="intwari-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Watch a match at Intwari stadium</h3>
+        <p class="area">Intwari stadium, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>In the city. Older maps call it Prince Louis Rwagasore stadium, its name until 2019.</dd></div><div><dt>What</dt><dd>It holds about 22,000 people. International matches returned in September 2025 after rebuilding.</dd></div><div><dt>How</dt><dd>Ask in town which teams play that weekend. Take cash, water and a hat.</dd></div><div><dt>Know</dt><dd>Choose a seat near an exit, and arrange your ride home before the final whistle.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="zeimet" data-scene="zeimet" data-tone="dark" data-short="Zeimet">
+      <div class="say">
+        <h2>See how far the lake came at Zeimet</h2>
+        <p>Lake Tanganyika rose and stayed. At Zeimet you can stand at the new edge of the water and see what used to be the shore.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="zeimet-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="zeimet-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>See how far the lake came at Zeimet</h3>
+        <p class="area">Zeimet, Bujumbura lakeshore</p>
+        <dl><div><dt>What happened</dt><dd>The lake has been rising since about 2018. In April 2024 it stood at about 777 metres above sea level, around its highest on record.</dd></div><div><dt>Why</dt><dd>Heavy rains, soil washed from the hills, and a partly blocked outlet on the far side of the lake.</dd></div><div><dt>When</dt><dd>Go in the late afternoon and stay for sunset over the mountains of DR Congo.</dd></div><div><dt>Keep safe</dt><dd>Stay out of the water. There are hippos, crocodiles and hidden debris. Leave by car before it is fully dark.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="mutoyi" data-scene="mutoyi" data-tone="dark" data-short="Mutoyi">
+      <div class="say">
+        <h2>Eat at Mutoyi Kigobe</h2>
+        <p>Chicken with a story. Mutoyi is a family of farming cooperatives in the hills of Gitega, and this is its table in the city.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="mutoyi-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="mutoyi-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Eat at Mutoyi Kigobe</h3>
+        <p class="area">Kigobe, Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>In Kigobe, in the north of the city.</dd></div><div><dt>The story</dt><dd>The cooperatives grew from work begun in the 1970s in the village of Mutoyi. Farmers there raise poultry, and potters paint bowls and jugs in blue, green and orange.</dd></div><div><dt>Take home</dt><dd>The cooperatives also sell eggs, butter, vegetables and ceramics in Bujumbura.</dd></div><div><dt>Getting back</dt><dd>Go by car or taxi in the evening. Avoid walking after dark.</dd></div></dl>
+      </div>
+    </article>
+
+    <article id="teza" data-scene="teza" data-tone="light" data-short="Teza">
+      <div class="say">
+        <h2>Climb to Teza and the Kibira</h2>
+        <p>Leave the heat of the lake for cold mist. Tea covers the slopes at Teza, and where the tea stops, the Kibira forest starts.</p>
+        <p class="warn"><b>Before you go</b> Australia and the US say do not travel to Kibira National Park, where armed groups are active. The UK names the roads west of Kayanza. Read <a href="https://www.gov.uk/foreign-travel-advice/burundi" target="_blank" rel="noopener">UK</a>, <a href="https://www.smartraveller.gov.au/destinations/africa/burundi" target="_blank" rel="noopener">Australian</a> and <a href="https://travel.state.gov/en/international-travel/travel-advisories/burundi.html" target="_blank" rel="noopener">US</a> advice.</p>
+        <div class="do"><button class="how" type="button" aria-expanded="false" aria-controls="teza-info">How to do it</button><button class="add" type="button" aria-pressed="false">Add to my trip</button></div>
+      </div>
+      <div class="info" id="teza-info" hidden>
+        <button class="shut" type="button" aria-label="Close">Close</button>
+        <h3>Climb to Teza and the Kibira</h3>
+        <p class="area">Teza and Kibira National Park, outside Bujumbura</p>
+        <dl><div><dt>Where</dt><dd>In the mountains north-east of Bujumbura. Teza is at the southern end of the forest, at about 2,200 metres.</dd></div><div><dt>See</dt><dd>Tea fields, mountain forest, colobus monkeys and more than 200 kinds of birds. Chimpanzees live here too, and are hard to find.</dd></div><div><dt>How</dt><dd>Hire a car and driver for the day. Arrange a forest guide in advance through OBPE, the national environment office.</dd></div><div><dt>Take</dt><dd>A warm layer, a rain jacket and boots. June to August is driest.</dd></div></dl>
+      </div>
+    </article>
+    <nav id="step" aria-label="Move between places"><a class="prev" href="#top"></a><a class="next" href="#kiriri"></a></nav>
+    </div>
+  </section>
+
+  <section id="places">
+    <h2>Pick your places</h2>
+    <ul id="list"></ul>
+    <div id="trip"><p aria-live="polite"></p><button type="button" id="copy">Copy my list</button></div>
+  </section>
+
+  <section id="plan">
+    <div class="lead">
+      <div>
+        <h2>Plan the trip</h2>
+        <p>Almost everything here is in Bujumbura, on Lake Tanganyika. Teza and the Kibira are a day out in the mountains. Burundi is a difficult country to travel in, so read this part before you book.</p>
+        <div class="alert">
+          <h3>Safety comes first</h3>
+          <p>Checked on 25 December 2026. Advice changes quickly, and travelling against it can cancel your insurance.</p>
+          <ul>
+            <li><b>UK:</b> against all travel west of the Rusizi river including Rusizi National Park, on the RN5 road north of the airport, on the roads west of Kayanza through the Kibira, and in five communes of the north-west.</li>
+            <li><b>Australia:</b> reconsider your need to travel to Burundi. Do not travel to Kibira National Park, Cibitoke, Bubanza, or the border area west of Gatumba.</li>
+            <li><b>US:</b> reconsider travel. Do not travel to Bujumbura’s former central market, Kibira National Park, Cibitoke or Bubanza.</li>
+          </ul>
+          <p class="links"><a href="https://www.gov.uk/foreign-travel-advice/burundi" target="_blank" rel="noopener">UK advice</a> <a href="https://www.smartraveller.gov.au/destinations/africa/burundi" target="_blank" rel="noopener">Australian advice</a> <a href="https://travel.state.gov/en/international-travel/travel-advisories/burundi.html" target="_blank" rel="noopener">US advice</a></p>
+        </div>
+      </div>
+      <figure><svg id="map" viewBox="0 0 879 920" role="img" aria-label="Map of Burundi. Bujumbura is in the west, at the northern tip of Lake Tanganyika. Gatumba and Rusizi National Park are just west of the city, near the DR Congo border. Teza and the Kibira forest are in the mountains to the north-east.">
+        <defs><clipPath id="bi"><path d="M721 60L707 77L702 85L687 122L684 135L682 139L678 144L668 153L665 158L664 168L668 172L676 172L684 170L699 163L708 160L705 167L682 192L679 197L678 203L678 213L669 225L664 234L665 241L675 254L681 259L688 261L687 266L689 269L692 272L694 277L696 276L704 266L709 262L714 260L718 260L744 276L749 278L750 279L752 282L753 288L754 290L759 291L763 290L767 288L772 288L777 290L786 296L791 297L801 297L819 291L829 291L826 296L825 298L812 313L810 319L812 325L822 334L826 340L826 342L824 347L824 349L825 352L830 356L832 359L832 364L831 369L828 379L822 387L822 390L824 397L824 399L818 410L809 416L798 418L787 412L786 417L783 421L780 423L775 424L764 428L755 433L747 440L740 449L743 450L755 457L754 468L744 478L725 487L720 493L717 496L714 497L703 499L703 500L702 504L694 505L693 504L686 505L685 506L684 511L683 513L672 521L670 526L670 534L670 541L667 548L651 574L648 581L648 589L649 596L652 602L653 608L652 615L634 610L624 616L608 642L587 664L582 672L576 701L569 716L568 718L559 735L547 749L520 772L516 778L505 802L500 809L491 814L487 817L474 825L459 838L438 848L435 849L428 848L424 846L419 846L413 850L412 851L411 858L409 861L402 864L400 866L398 872L398 877L397 882L392 885L391 885L374 883L355 879L261 880L249 783L246 776L235 737L211 696L196 679L190 671L186 660L182 613L186 584L189 567L190 535L182 434L183 422L185 417L194 408L196 406L189 401L186 393L185 367L187 358L190 352L195 349L197 344L196 342L194 319L190 313L184 308L178 306L170 305L162 302L159 295L157 286L155 280L149 276L142 274L136 270L133 264L132 258L131 254L125 245L121 234L119 231L113 228L105 228L98 226L95 219L95 210L98 203L103 199L111 198L106 188L113 148L122 139L145 138L152 139L176 149L185 152L202 154L210 156L217 160L222 164L222 166L222 171L223 176L232 185L235 190L234 194L228 201L227 205L228 210L232 218L232 223L236 231L245 230L262 222L270 221L277 223L292 226L301 231L309 228L316 223L325 222L329 222L332 221L335 219L347 215L350 215L354 217L371 222L378 223L387 222L391 220L393 216L394 208L397 204L402 204L411 207L421 207L429 205L436 201L444 193L450 185L455 177L458 168L460 160L461 155L462 114L471 84L468 53L471 33L471 29L472 27L476 27L479 28L482 31L483 31L490 38L493 38L496 38L500 38L504 39L509 43L522 58L528 64L537 69L546 73L555 72L562 68L580 45L580 42L580 38L582 36L587 36L599 42L604 43L610 43L618 42L626 39L631 36L636 31L638 29L640 27L644 23L650 21L652 22L665 25L666 25L668 27L670 33L672 36L694 54L707 60L721 60Z"/></clipPath><pattern id="wv" width="28" height="16" patternUnits="userSpaceOnUse"><path d="M0 12a14 10 0 0 1 28 0" fill="none" stroke="#7fd9d6" stroke-width="3"/></pattern><pattern id="lf" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 2q8 9 0 18q-8-9 0-18" fill="#38a873"/></pattern></defs>
+        <path d="M721 60L707 77L702 85L687 122L684 135L682 139L678 144L668 153L665 158L664 168L668 172L676 172L684 170L699 163L708 160L705 167L682 192L679 197L678 203L678 213L669 225L664 234L665 241L675 254L681 259L688 261L687 266L689 269L692 272L694 277L696 276L704 266L709 262L714 260L718 260L744 276L749 278L750 279L752 282L753 288L754 290L759 291L763 290L767 288L772 288L777 290L786 296L791 297L801 297L819 291L829 291L826 296L825 298L812 313L810 319L812 325L822 334L826 340L826 342L824 347L824 349L825 352L830 356L832 359L832 364L831 369L828 379L822 387L822 390L824 397L824 399L818 410L809 416L798 418L787 412L786 417L783 421L780 423L775 424L764 428L755 433L747 440L740 449L743 450L755 457L754 468L744 478L725 487L720 493L717 496L714 497L703 499L703 500L702 504L694 505L693 504L686 505L685 506L684 511L683 513L672 521L670 526L670 534L670 541L667 548L651 574L648 581L648 589L649 596L652 602L653 608L652 615L634 610L624 616L608 642L587 664L582 672L576 701L569 716L568 718L559 735L547 749L520 772L516 778L505 802L500 809L491 814L487 817L474 825L459 838L438 848L435 849L428 848L424 846L419 846L413 850L412 851L411 858L409 861L402 864L400 866L398 872L398 877L397 882L392 885L391 885L374 883L355 879L261 880L249 783L246 776L235 737L211 696L196 679L190 671L186 660L182 613L186 584L189 567L190 535L182 434L183 422L185 417L194 408L196 406L189 401L186 393L185 367L187 358L190 352L195 349L197 344L196 342L194 319L190 313L184 308L178 306L170 305L162 302L159 295L157 286L155 280L149 276L142 274L136 270L133 264L132 258L131 254L125 245L121 234L119 231L113 228L105 228L98 226L95 219L95 210L98 203L103 199L111 198L106 188L113 148L122 139L145 138L152 139L176 149L185 152L202 154L210 156L217 160L222 164L222 166L222 171L223 176L232 185L235 190L234 194L228 201L227 205L228 210L232 218L232 223L236 231L245 230L262 222L270 221L277 223L292 226L301 231L309 228L316 223L325 222L329 222L332 221L335 219L347 215L350 215L354 217L371 222L378 223L387 222L391 220L393 216L394 208L397 204L402 204L411 207L421 207L429 205L436 201L444 193L450 185L455 177L458 168L460 160L461 155L462 114L471 84L468 53L471 33L471 29L472 27L476 27L479 28L482 31L483 31L490 38L493 38L496 38L500 38L504 39L509 43L522 58L528 64L537 69L546 73L555 72L562 68L580 45L580 42L580 38L582 36L587 36L599 42L604 43L610 43L618 42L626 39L631 36L636 31L638 29L640 27L644 23L650 21L652 22L665 25L666 25L668 27L670 33L672 36L694 54L707 60L721 60Z" fill="#ffc425"/>
+        <g clip-path="url(#bi)"><path d="M232 150q34-34 62 0q34 72 58 128q22 60-4 84q-30 14-48-24q-40-92-68-188z" fill="#12875a"/><path d="M232 150q34-34 62 0q34 72 58 128q22 60-4 84q-30 14-48-24q-40-92-68-188z" fill="url(#lf)"/></g>
+        <path d="M822 960L820 960L817 960L809 960L800 960L792 960L789 960L787 960L786 960L784 960L780 960L775 960L772 960L770 960L772 960L769 960L760 960L757 960L754 960L752 960L756 960L758 960L762 960L756 960L748 960L740 960L732 960L723 960L718 960L712 960L711 960L715 960L722 960L727 960L725 960L724 960L728 960L726 960L719 960L704 960L694 960L687 960L688 960L677 960L676 960L680 960L686 960L694 960L705 960L716 960L727 960L723 960L725 960L727 960L728 960L732 960L727 960L718 960L716 960L705 960L698 960L689 960L680 960L682 960L683 960L666 960L665 960L663 960L659 960L656 960L653 960L651 960L647 960L640 960L630 960L620 960L610 960L606 960L605 960L604 960L606 960L604 960L601 960L592 960L579 960L586 960L582 960L581 960L574 960L572 960L569 960L560 960L550 960L545 960L489 960L482 960L478 960L470 960L465 960L460 960L452 960L429 960L415 960L404 960L388 960L370 960L359 960L355 960L350 960L319 960L299 960L297 960L289 960L296 960L294 960L276 960L267 960L256 960L246 960L240 960L236 960L233 960L230 960L228 960L225 960L221 960L217 960L214 960L211 960L210 960L209 960L206 960L203 960L184 960L179 960L177 960L174 960L175 960L171 960L194 960L224 960L228 960L231 960L238 960L242 960L240 960L238 960L236 960L234 960L239 960L237 960L234 960L236 960L232 960L237 960L240 960L243 960L248 960L249 960L203 960L199 960L171 960L158 960L151 960L147 960L143 960L140 960L138 960L140 960L144 960L147 960L145 960L142 960L139 960L145 946L147 939L155 927L157 920L159 905L163 900L169 900L176 905L180 906L182 898L180 875L180 867L181 859L187 848L203 748L196 719L193 719L185 750L177 768L172 791L167 800L163 808L160 832L155 839L150 839L145 836L140 832L137 830L133 828L116 823L119 823L121 814L127 804L134 796L140 793L142 790L142 783L141 771L140 768L134 763L133 760L133 757L137 751L138 748L135 716L136 708L141 695L142 676L141 670L138 667L142 659L142 647L149 632L147 625L142 618L138 609L140 602L150 589L152 580L153 578L160 572L154 471L157 454L166 440L182 434L201 433L218 436L231 445L237 461L234 605L248 642L249 655L250 659L254 663L259 665L262 669L266 678L273 686L275 690L274 694L273 698L272 701L272 705L274 709L283 721L287 729L289 733L293 736L297 743L298 749L298 757L300 765L304 770L309 775L314 780L316 789L318 798L321 807L336 832L342 838L356 852L361 860L362 868L359 904L340 960L341 960L343 960L346 960L348 960L337 960L344 960L356 960L360 960L365 960L368 960L369 960L372 960L375 960L386 960L394 960L398 960L404 960L406 960L408 960L410 960L412 960L411 960L409 960L412 960L422 960L426 960L428 960L426 960L424 960L423 960L422 960L421 960L419 960L418 960L420 960L422 960L423 960L425 960L422 960L419 960L422 960L420 960L417 960L416 960L415 960L412 960L413 960L411 960L405 960L401 960L397 960L396 960L399 960L407 960L426 960L434 960L476 960L480 960L478 960L468 960L459 960L433 960L430 960L426 960L419 960L415 960L408 960L400 960L393 960L390 960L389 960L392 960L391 960L386 960L384 960L386 960L390 960L399 960L402 960L406 960L442 960L461 960L475 960L480 960L511 960L528 960L546 960L554 960L562 960L568 960L571 960L575 960L616 960L623 960L630 960L633 960L642 960L657 960L659 960L666 960L692 960L702 960L705 960L724 960L729 960L728 960L723 960L721 960L723 960L717 960L706 960L703 960L701 960L699 960L696 960L702 960L707 960L712 960L713 960L712 960L711 960L712 960L717 960L719 960L724 960L740 960L743 960L742 960L736 960L741 960L738 960L732 960L748 960L750 960L757 960L760 960L762 960L765 960L769 960L780 960L784 960L787 960L789 960L792 960L796 960L818 960L828 960L832 960L835 960L838 960L847 960L851 960L860 960L861 960L862 960L865 960L869 960L871 960L877 960L880 960L883 960L884 960L882 960L880 960L877 960L876 960L877 960L879 960L881 960L882 960L884 960L885 960L887 960L891 960L896 960L902 960L906 960L911 960L915 960L916 960L918 960L925 960L949 960L956 960L952 960L960 960L965 960L966 960L965 960L967 960L976 960L978 960L977 960L974 960L977 960L978 960L976 960L973 960L968 960L966 960L960 960L958 960L956 960L951 960L950 960L948 960L947 960L941 960L940 960L933 960L925 960L916 960L908 960L842 960L822 960Z" fill="#17a3ad"/><path d="M822 960L820 960L817 960L809 960L800 960L792 960L789 960L787 960L786 960L784 960L780 960L775 960L772 960L770 960L772 960L769 960L760 960L757 960L754 960L752 960L756 960L758 960L762 960L756 960L748 960L740 960L732 960L723 960L718 960L712 960L711 960L715 960L722 960L727 960L725 960L724 960L728 960L726 960L719 960L704 960L694 960L687 960L688 960L677 960L676 960L680 960L686 960L694 960L705 960L716 960L727 960L723 960L725 960L727 960L728 960L732 960L727 960L718 960L716 960L705 960L698 960L689 960L680 960L682 960L683 960L666 960L665 960L663 960L659 960L656 960L653 960L651 960L647 960L640 960L630 960L620 960L610 960L606 960L605 960L604 960L606 960L604 960L601 960L592 960L579 960L586 960L582 960L581 960L574 960L572 960L569 960L560 960L550 960L545 960L489 960L482 960L478 960L470 960L465 960L460 960L452 960L429 960L415 960L404 960L388 960L370 960L359 960L355 960L350 960L319 960L299 960L297 960L289 960L296 960L294 960L276 960L267 960L256 960L246 960L240 960L236 960L233 960L230 960L228 960L225 960L221 960L217 960L214 960L211 960L210 960L209 960L206 960L203 960L184 960L179 960L177 960L174 960L175 960L171 960L194 960L224 960L228 960L231 960L238 960L242 960L240 960L238 960L236 960L234 960L239 960L237 960L234 960L236 960L232 960L237 960L240 960L243 960L248 960L249 960L203 960L199 960L171 960L158 960L151 960L147 960L143 960L140 960L138 960L140 960L144 960L147 960L145 960L142 960L139 960L145 946L147 939L155 927L157 920L159 905L163 900L169 900L176 905L180 906L182 898L180 875L180 867L181 859L187 848L203 748L196 719L193 719L185 750L177 768L172 791L167 800L163 808L160 832L155 839L150 839L145 836L140 832L137 830L133 828L116 823L119 823L121 814L127 804L134 796L140 793L142 790L142 783L141 771L140 768L134 763L133 760L133 757L137 751L138 748L135 716L136 708L141 695L142 676L141 670L138 667L142 659L142 647L149 632L147 625L142 618L138 609L140 602L150 589L152 580L153 578L160 572L154 471L157 454L166 440L182 434L201 433L218 436L231 445L237 461L234 605L248 642L249 655L250 659L254 663L259 665L262 669L266 678L273 686L275 690L274 694L273 698L272 701L272 705L274 709L283 721L287 729L289 733L293 736L297 743L298 749L298 757L300 765L304 770L309 775L314 780L316 789L318 798L321 807L336 832L342 838L356 852L361 860L362 868L359 904L340 960L341 960L343 960L346 960L348 960L337 960L344 960L356 960L360 960L365 960L368 960L369 960L372 960L375 960L386 960L394 960L398 960L404 960L406 960L408 960L410 960L412 960L411 960L409 960L412 960L422 960L426 960L428 960L426 960L424 960L423 960L422 960L421 960L419 960L418 960L420 960L422 960L423 960L425 960L422 960L419 960L422 960L420 960L417 960L416 960L415 960L412 960L413 960L411 960L405 960L401 960L397 960L396 960L399 960L407 960L426 960L434 960L476 960L480 960L478 960L468 960L459 960L433 960L430 960L426 960L419 960L415 960L408 960L400 960L393 960L390 960L389 960L392 960L391 960L386 960L384 960L386 960L390 960L399 960L402 960L406 960L442 960L461 960L475 960L480 960L511 960L528 960L546 960L554 960L562 960L568 960L571 960L575 960L616 960L623 960L630 960L633 960L642 960L657 960L659 960L666 960L692 960L702 960L705 960L724 960L729 960L728 960L723 960L721 960L723 960L717 960L706 960L703 960L701 960L699 960L696 960L702 960L707 960L712 960L713 960L712 960L711 960L712 960L717 960L719 960L724 960L740 960L743 960L742 960L736 960L741 960L738 960L732 960L748 960L750 960L757 960L760 960L762 960L765 960L769 960L780 960L784 960L787 960L789 960L792 960L796 960L818 960L828 960L832 960L835 960L838 960L847 960L851 960L860 960L861 960L862 960L865 960L869 960L871 960L877 960L880 960L883 960L884 960L882 960L880 960L877 960L876 960L877 960L879 960L881 960L882 960L884 960L885 960L887 960L891 960L896 960L902 960L906 960L911 960L915 960L916 960L918 960L925 960L949 960L956 960L952 960L960 960L965 960L966 960L965 960L967 960L976 960L978 960L977 960L974 960L977 960L978 960L976 960L973 960L968 960L966 960L960 960L958 960L956 960L951 960L950 960L948 960L947 960L941 960L940 960L933 960L925 960L916 960L908 960L842 960L822 960Z" fill="url(#wv)"/>
+        <path d="M50 91L51 96L44 102L43 107L44 112L48 115L52 117L56 121L59 130L56 161L59 164L74 174L80 176L91 177L100 181L106 188L111 198L103 199L98 203L95 210L94 219L98 225L105 228L113 228L119 231L121 234L125 245L131 254L132 258L133 264L136 270L142 274L149 276L155 280L157 286L159 295L162 302L170 305L177 306L184 308L190 313L193 319L196 344L195 349L190 352L186 358L185 366L186 393L189 401L196 406L185 417L183 422L182 434" fill="none" stroke="#17a3ad" stroke-width="6"/>
+        <g class="pin"><circle cx="244" cy="453" r="17"/><circle cx="200" cy="433" r="10"/><circle cx="187" cy="452" r="10"/><circle cx="338" cy="352" r="10"/><circle cx="469" cy="471" r="7"/></g>
+        <g class="lab"><text x="272" y="466" class="big">Bujumbura</text><text x="180" y="424" text-anchor="end">Gatumba</text><text x="170" y="470" text-anchor="end">Rusizi park</text><text x="360" y="362">Teza</text><text x="318" y="190">Kibira forest</text><text x="486" y="480">Gitega</text><text x="20" y="300" class="far">DR Congo</text><text x="330" y="60" class="far">Rwanda</text><text x="690" y="640" class="far">Tanzania</text><text transform="translate(196 560) rotate(84)" class="lake">Lake Tanganyika</text></g>
+      </svg><figcaption>Positions are approximate.</figcaption></figure>
+    </div>
+    <div class="facts">
+      <div><h3>Getting in</h3><p>Most visitors need a visa. Apply online at <a href="https://migration.gov.bi" target="_blank" rel="noopener">migration.gov.bi</a> before you fly and collect it on arrival at Bujumbura airport. UK advice gives US$90 for one month. Your passport needs six months left and a blank page.</p></div>
+      <div><h3>Health</h3><p>You must show a yellow fever certificate. Malaria is present all year, so ask a travel clinic about tablets. DR Congo declared an Ebola outbreak in May 2026. Check <a href="https://www.gov.uk/foreign-travel-advice/burundi/health" target="_blank" rel="noopener">the latest health advice</a> just before you leave.</p></div>
+      <div><h3>Money</h3><p>Burundi runs on cash, in Burundian francs. Bring clean, recent US dollar notes, printed after 2013 to be safe. Cash machines are few and unreliable, and most places refuse cards.</p></div>
+      <div><h3>Getting around</h3><p>Fuel is often short, so book a car and driver early and keep your plans loose. Use a car after dark, and stay in the city at night. Police control the roads in and out of Bujumbura at night.</p></div>
+      <div><h3>When to come</h3><p>June to September is dry and easiest for the riverbed, the park and the forest. The heaviest rain falls from February to May. The lakeshore is hot all year and Teza is cool.</p></div>
+      <div><h3>Pictures and people</h3><p>Photographing sensitive buildings is illegal. Ask before you photograph anyone, above all at Gatumba, the landfill and the riverbed. Carry your passport and visa for roadblocks.</p></div>
+    </div>
+    <div class="words"><h3>Five words of Kirundi</h3><dl><div><dt>Amahoro</dt><dd>Peace, and hello</dd></div><div><dt>Mwaramutse</dt><dd>Good morning</dd></div><div><dt>Murakoze</dt><dd>Thank you</dd></div><div><dt>Ego</dt><dd>Yes</dd></div><div><dt>Oya</dt><dd>No</dd></div></dl></div>
+  </section>
+</main>
+<footer><a class="name" href="#top">Lonely Burundi</a><p>The pictures are original illustrations, drawn from imagination. They are not records of real scenes.</p></footer>
+<script src="assets/scenes.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
 </body>
 </html>
-
