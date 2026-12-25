@@ -27,7 +27,7 @@ article{position:absolute;inset:0;pointer-events:none;will-change:transform}
 article[data-tone=dark]{color:var(--cream)}
 .say{position:absolute;left:var(--pad);top:clamp(64px,10.5vh,124px);width:min(45vw,600px)}
 .say>*{pointer-events:auto}
-.say h1{font-size:clamp(42px,min(5.7vw,11vh),98px)}
+.say h1{font-size:clamp(34px,min(5vw,8vh),92px)}
 .say h2{font-size:clamp(34px,min(4.6vw,8.6vh),76px)}
 .say p{font-size:clamp(16px,min(1.45vw,2.5vh),21px);line-height:1.4;margin-top:16px;max-width:31em}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
