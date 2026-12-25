@@ -38,7 +38,7 @@ article[data-tone=dark]{color:var(--cream)}
 .add{background:var(--cream);color:var(--ink)}
 .add[aria-pressed=true]{background:var(--red);color:#fff}
 .how:hover,.go:hover{background:var(--red);color:#fff}
-.info{position:absolute;z-index:6;pointer-events:auto;right:0;top:0;bottom:0;width:min(480px,100%);overflow:auto;background:var(--cream);color:var(--ink);padding:84px 32px 90px}
+.info{position:absolute;z-index:6;pointer-events:auto;right:0;top:0;bottom:0;width:min(480px,100%);overflow:auto;background:var(--cream);color:var(--ink);border-top:64px solid var(--cream);padding:14px 32px 90px}
 .info[hidden]{display:none}
 .info h3{font:400 34px/1.05 Shrikhand,Georgia,serif}
 .area{font-weight:700;margin:10px 0 20px;color:var(--red)}
@@ -93,7 +93,7 @@ footer .name{font-size:29px;text-decoration:none;padding:8px 0}footer p{max-widt
 }
 @media(max-width:760px){
   header .name{font-size:20px}header nav{gap:16px}header a{font-size:16px}
-  .info{top:auto;max-height:84%;padding:26px 20px 34px;border-radius:20px 20px 0 0}
+  .info{top:auto;max-height:84%;border-top:0;padding:26px 20px 34px;border-radius:20px 20px 0 0}
   #step a{font-size:15px;padding:10px 15px;max-width:48vw}
   #list{columns:1}.lead,.facts{grid-template-columns:minmax(0,1fr)}
 }
