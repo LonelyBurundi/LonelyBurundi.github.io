@@ -15,6 +15,7 @@ function size() {
   const d = Math.min(devicePixelRatio || 1, 1.75); cv.width = W * d; cv.height = H * d;
   c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); if (!PAT.sun) makePatterns(c);
   road.style.height = N * H + 'px'; stops.forEach((s, i) => { s.mark.style.top = i * H + 'px'; s.mark.style.height = H + 'px'; });
+  const m = fitMap(W, H); document.querySelectorAll('.pin-label').forEach(e => { const g = geo(+e.dataset.lon, +e.dataset.lat); e.style.left = m.x + g[0] * m.k + 'px'; e.style.top = m.y + g[1] * m.k + 'px'; });
   scroll();
 }
 const mix = (a, b, f) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * f))})`; };
@@ -72,7 +73,7 @@ addEventListener('keydown', e => {
 });
 
 /* my trip: remembered in this browser only */
-const KEY = 'lonely-burundi-trip', places = stops.filter(s => s.id !== 'top');
+const KEY = 'lonely-burundi-trip', places = stops.filter(s => s.el.querySelector('.add'));
 let trip = []; try { trip = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
 trip = trip.filter(id => places.some(s => s.id === id));
 $('#list').innerHTML = places.map(s => `<li><a href="#${s.id}"></a><button type="button" data-id="${s.id}"></button></li>`).join('');

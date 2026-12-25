@@ -30,6 +30,14 @@ article[data-tone=dark]{color:var(--cream)}
 .say h1{font-size:clamp(34px,min(5vw,8vh),92px)}
 .say h2{font-size:clamp(34px,min(4.6vw,8.6vh),76px)}
 .say p{font-size:clamp(16px,min(1.45vw,2.5vh),21px);line-height:1.4;margin-top:16px;max-width:31em}
+.pin-label{position:absolute;pointer-events:auto;width:0;height:0}
+.pin-label>*{position:absolute;display:block;width:max-content;max-width:210px;background:var(--cream);color:var(--ink);padding:8px 13px;border-radius:12px;text-decoration:none;font-size:15px;line-height:1.2;transform:translateY(-50%)}
+.pin-label b{display:block;font-size:17px}
+.pin-label a:hover{background:var(--red);color:#fff}
+.pin-label.left>*{right:var(--gap,34px)}.pin-label.right>*{left:var(--gap,34px)}
+.pin-label.water>*{background:none;color:var(--cream);font:400 20px/1 Shrikhand,Georgia,serif;transform:translate(-50%,-50%) rotate(84deg);padding:0;white-space:nowrap;max-width:none}
+[data-scene=map] .say p{max-width:23em}
+.pin-label i{font-style:normal}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .how,.go{background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;text-decoration:none}
 [data-tone=dark] .how{background:var(--yellow);color:var(--ink)}
@@ -88,10 +96,12 @@ footer .name{font-size:29px;text-decoration:none;padding:8px 0}footer p{max-widt
 }
 @media(max-width:760px){
   header .name{font-size:20px}header nav{gap:16px}header a{font-size:16px}
+  .pin-label>*{font-size:0;line-height:1.1;padding:7px 10px;border-radius:9px}.pin-label b{font-size:14px}.pin-label.water>*{font-size:14px}.pin-label i{display:none}
+  .pin-label.left>*{right:auto;left:-44px;margin-top:-40px}.pin-label.kib>*{left:22px;margin-top:-14px}.pin-label.ruv>*{left:auto;right:-34px;margin-top:-52px}.pin-label.bujumbura>*{margin-top:2px}
   .info{top:auto;max-height:84%;border-top:0;padding:26px 20px 34px;border-radius:20px 20px 0 0}
   #step a{font-size:15px;padding:10px 15px;max-width:48vw}
   #list{columns:1}.lead,.facts{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:761px) and (max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.lead{grid-template-columns:minmax(0,1fr)}}
 /* without script: a plain, readable page */
-html:not(.js) #stage{position:static;height:auto;overflow:visible}html:not(.js) article,html:not(.js) .say,html:not(.js) .info{position:static;display:block;width:auto;pointer-events:auto}html:not(.js) article{padding:80px var(--pad) 0;color:var(--ink)}html:not(.js) button,html:not(.js) #step,html:not(.js) canvas{display:none!important}html:not(.js) .info{padding:16px 0}
+html:not(.js) #stage{position:static;height:auto;overflow:visible}html:not(.js) article,html:not(.js) .say,html:not(.js) .info{position:static;display:block;width:auto;pointer-events:auto}html:not(.js) article{padding:80px var(--pad) 0;color:var(--ink)}html:not(.js) .pin-label,html:not(.js) .pin-label>*{position:static;width:auto;height:auto;transform:none;margin:8px 0}html:not(.js) button,html:not(.js) #step,html:not(.js) canvas{display:none!important}html:not(.js) .info{padding:16px 0}
