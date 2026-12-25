@@ -49,6 +49,7 @@ function makePatterns(ctx) {
     clay: zig('#b5522b','#8e3c20','#e08a4c'), clay2: zig('#d9793a','#b5522b','#f7b167'), sand: seeds('#eebf7c','#d79f57'), earth: seeds('#c9803f','#ad6830'),
     lake: waves('#17a3ad','#7fd9d6','#0e7f8f'), flood: waves('#2b8fa0','#8ccfcb','#1f7183'), dusk: waves('#6b2f86','#f2691c','#48217a'), night: waves('#1d2464','#3a45a0','#141847'),
     sun: discs('#ffc425','#f2691c','#ffe08a','#d42a41'), indigo: discs('#1d2464','#3946a8','#fff6e0','#ffc425'), red: discs('#d42a41','#a31739','#ffc425','#fff6e0'), orange: discs('#f2691c','#d42a41','#ffc425','#1d2464'), teal: discs('#17a3ad','#0b6f80','#fff6e0','#f2691c'),
+    mud: waves('#a8692c','#d9a05a','#8a5220'), ochre: zig('#e3a647','#c47f2f','#f6cf83'),
     dia: diamonds('#ffc425','#1d2464','#d42a41'), dia2: diamonds('#fff6e0','#17a3ad','#f2691c'), dia3: diamonds('#d42a41','#ffc425','#fff6e0'), pot: diamonds('#fff6e0','#2356a8','#12875a'), zigy: zig('#1d2464','#ffc425','#17a3ad'), zigr: zig('#fff6e0','#d42a41','#1d2464'),
     cloth: check('#fff6e0','#e94f4f','#1d2464'), table: discs('#1d2464','#d42a41','#ffc425','#17a3ad'), hippo: seeds('#6d4a63','#5b3b53')
   };
@@ -144,21 +145,37 @@ const SCENES = {
       person(x, y - near(s, x, y - u, u * 3.4) * u * 1.1, k, { i, run: t * (7 + sp * 2) + i * 1.7 });
     }
   },
+
+  /* a canyon seen along its floor: the river and both walls follow the same bends, painted from far to near */
   ntahangwa(s) {
-    const { W, H, u, t } = s, vx = W * (s.wide ? .64 : .55), vy = H * .58;
-    hill(s, s.wide ? [[-.02,.6],[.4,.58],[.6,.42],[.8,.38],[1.03,.44]] : [[-.02,.56],[.3,.52],[.6,.48],[1.03,.5]], PAT.green);
-    for (let i = 0; i < 7; i++) { const f = i / 6, x = lerp(W * (s.wide ? .56 : .3), W * .98, f); house(x, H * (s.wide ? .465 - Math.sin(f * 3) * .055 : .555 - Math.sin(f * 3) * .03), u / 50, [C.cream,C.sky,C.yellow,C.pink][i % 4], i % 2 ? C.red : C.clay); }
-    poly([[-9,H*.6],[W*.34,H*.6],[vx-u*1.5,vy-u*.5],[vx-u*.8,vy+u*.4],[W*.2,H*.9],[-9,H+9]], PAT.clay);
-    poly([[W+9,H*(s.wide?.45:.52)],[vx+u*2,H*(s.wide?.49:.545)],[vx+u*.9,vy+u*.4],[W*.84,H*.87],[W+9,H+9]], PAT.clay2);
-    poly([[vx-u*1.5,vy-u*.5],[vx,H*(s.wide?.49:.545)],[vx+u*2,H*(s.wide?.49:.545)],[vx+u*.9,vy+u*.4],[vx-u*.8,vy+u*.4]], PAT.dark);
-    poly([[vx-u*.8,vy+u*.36],[vx+u*.9,vy+u*.36],[W*.86,H*.86],[W+9,H+9],[-9,H+9],[W*.17,H*.9]], PAT.sand);
-    c.fillStyle = PAT.lake; c.beginPath(); c.moveTo(vx - 4, vy + u * .4); c.bezierCurveTo(vx + u*3, H*.7, vx - u*5, H*.76, W * .62, H + 9); c.lineTo(W * .34, H + 9); c.bezierCurveTo(vx - u*8, H*.78, vx + u*1.4, H*.7, vx - 14, vy + u*.4); c.fill();
-    for (let i = 0; i < 26; i++) { const d = rnd(i), y = lerp(H*.68, H*.98, d), x = lerp(W*.2, W*.9, rnd(i+30)), lift = near(s, x, y, u * 2.6); oval(x, y - lift * 9, (6 + rnd(i+7)*12) * (.6 + d), (4 + rnd(i+7)*7) * (.6 + d), [C.indigo,C.clay,C.cream,'#7c6d8c'][i % 4]); }
-    for (const [f, y, k, w] of [[.7,.76,.75,1],[.755,.775,.78],[.8,.83,1,4]]) person(W * f, H * y, u / 58 * k, { i: Math.round(f * 50), wrap: w, load: w === 4 });
-    const sx = W * (s.wide ? .52 : .24), sy = H * (s.wide ? .86 : .87), dig = Math.sin(t * 2) * .16;
-    oval(sx + u * 2.2, sy + 3, u * 1.5, u * .5, PAT.earth); poly([[sx+u*.9,sy],[sx+u*2.2,sy-u*1.1],[sx+u*3.6,sy]], PAT.earth);
-    person(sx, sy, u / 44, { i: 1, arm: 'out', low: C.deep }); at(sx + u*.6, sy - u * 1.4, u / 50, () => { line([[0,-14],[42,38]], C.brown, 5); poly([[34,34],[52,28],[56,52],[42,54]], C.ink); }, dig);
-    ripples(s, H * .7, C.cream);
+    const { W, H, u, t } = s, vx = W * (s.wide ? .7 : .56), y0 = H * (s.wide ? .47 : .5), D = H - y0, k = s.wide ? 1 : .62;
+    hill(s, s.wide ? [[-.02,.5],[.3,.47],[.52,.4],[.7,.36],[.86,.4],[1.03,.35]] : [[-.02,.5],[.3,.45],[.6,.47],[1.03,.43]], PAT.hillFar);
+    const bend = d => Math.sin(5.6 * Math.log(d + .1) + 2.6), mid = d => vx - W * (s.wide ? .1 : .04) * d + bend(d) * D * (.03 + .3 * k * d), half = d => D * (.035 + .56 * k * d), riv = d => mid(d) + bend(d) * half(d) * .55, rw = d => D * (.014 + .17 * k * d);
+    const y = d => y0 + D * d, up = d => D * (.035 + .36 * d), out = d => D * (.02 + .3 * k * d);
+    const N = 84, ds = Array.from({ length: N + 1 }, (_, i) => .015 * Math.pow(150, i / N)), items = [];
+    const put = (d, f) => items.push([d, f]);
+    for (let i = 0; i < 46; i++) { const d = .05 * Math.pow(16, i / 46), side = i % 2 ? 1 : -1; if (s.wide && side < 0 && d > .1) continue; const x = mid(d) + side * (half(d) + out(d) + D * d * (.12 + rnd(i) * .5)), yy = y(d) - up(d) + D * d * .02, z = u / 40 * (.26 + d * 1.1);
+      put(d, () => i % 3 ? tree(x, yy, z * .8, i % 2 ? PAT.dark : PAT.green) : at(x, yy, z, () => { for (let j = -3; j < 4; j++) { const b = j * 11 + Math.sin(t + i + j) * 3, h = 118 - Math.abs(j) * 11; c.strokeStyle = j % 2 ? '#c9a93a' : '#7f9a35'; c.lineWidth = 4; c.beginPath(); c.moveTo(j * 3, 0); c.quadraticCurveTo(j * 5, -h * .7, b, -h); c.stroke(); for (let q = 0; q < 3; q++) oval(b * (.7 + q * .15), -h * (.72 + q * .14), 13, 4, j % 2 ? '#9cb443' : '#d3bd4e', j * .3 + q); } })); }
+    for (let i = 0; i < 70; i++) { const d = .1 * Math.pow(11, rnd(i)), side = -Math.sign(bend(d)) || 1, x = riv(d) + side * (rw(d) * 1.1 + rnd(i + 30) * half(d) * .8), z = D * d * (.012 + rnd(i + 7) * .028); if (Math.abs(x - mid(d)) > half(d) * .93) continue;
+      put(d, () => { const q = near(s, x, y(d), u * 2.6); oval(x, y(d) - q * 9, z * 1.4, z * .9, ['#6d5a55','#a8875f',C.cream,'#8b4a2b','#c9a77a'][i % 5]); }); }
+    for (const [d, f, i, w] of [[.2,-.5,4,2],[.36,-.62,2],[.4,-.42,5,1]]) put(d, () => { const e = Math.sign(bend(d)); person(mid(d) + e * f * half(d), y(d), u / 100 * (.35 + d * 2), { i, wrap: w, load: w === 1 }); });
+    { const d = .74, e = -Math.sign(bend(d)), x = mid(d) + e * half(d) * .52, z = u / 46; put(d, () => { poly([[x + u*.7, y(d)],[x + u*1.9, y(d) - u],[x + u*3.1, y(d)]], PAT.earth); person(x, y(d), z, { i: 1, arm: 'out', low: C.deep }); at(x + u*.6, y(d) - u * 1.35, z * .9, () => { line([[0,-14],[42,38]], C.brown, 5); poly([[34,34],[52,28],[56,52],[42,54]], C.ink); }, Math.sin(t * 2) * .16); }); }
+    items.sort((a, b) => a[0] - b[0]); let n = 0;
+    for (let i = 0; i < N; i++) {
+      const a = ds[i], b = ds[i + 1], ya = y(a), yb = y(b) + 1.2;
+      if (ya < H + 4) { poly([[mid(a)-half(a)-2,ya],[mid(a)+half(a)+2,ya],[mid(b)+half(b)+2,yb],[mid(b)-half(b)-2,yb]], PAT.sand); poly([[riv(a)-rw(a),ya],[riv(a)+rw(a),ya],[riv(b)+rw(b),yb],[riv(b)-rw(b),yb]], PAT.mud); }
+      for (const e of [-1, 1]) {
+        const p = d => mid(d) + e * half(d), q = d => p(d) + e * out(d), ra = y(a) - up(a), rb = y(b) - up(b) + 1.2;
+        poly([[q(a),ra],[e * W * 3 + vx,ra],[e * W * 3 + vx,rb + 2],[q(b),rb]], PAT.green);
+        const lit = (p(b) - p(a)) * e < (b - a) * D * .5 * k;
+        poly([[p(a),ya],[q(a),ra],[q(b),rb],[p(b),yb]], lit ? PAT.ochre : PAT.clay2);
+        line([[q(a),ra],[q(b),rb]], '#8e3c20', 2 + a * 5);
+      }
+      while (n < items.length && items[n][0] <= b) items[n++][1]();
+      if (i % 3 === 0 && ya < H && a > .07) { const m = (i * .37 + t * .22) % 1, x = riv(a) + (m - .5) * rw(a) * 1.3; line([[x - rw(a) * .2, ya],[x, ya - a * 5],[x + rw(a) * .22, ya]], C.cream, 1 + a * 4); }
+    }
+    if (s.wide) for (const [x, y, q, w, r] of [[.33,.62,58,C.yellow,C.red],[.2,.68,46,C.pink,C.clay],[.07,.72,40,C.cream,C.red],[.29,.72,44,C.sky,C.red]]) { tree(W * x + u * 1.5, H * y - 4, u / 62); house(W * x, H * y, u / q, w, r); }
+    ripples(s, H * .62, C.cream);
   },
   centre(s) {
     const { W, H, u, t } = s, top = s.wide ? .46 : .5;
@@ -227,7 +244,7 @@ const SCENES = {
       c.restore();
     }, .1);
     const a = s.wide ? [W * .915, H * .18, R * .46] : [W * .9, H * .57, R * .34], b = s.wide ? [W * .47, H * .85, R * .46] : [W * .12, H * .95, R * .42];
-    plate(a[0], a[1], a[2], () => { for (let i = 0; i < 3; i++) at(0, i * 38 - 38, 1, () => { c.fillStyle = [C.orange,'#c88436',C.clay][i]; c.beginPath(); c.moveTo(-58,0); c.quadraticCurveTo(-8,-25,36,0); c.lineTo(62,-16); c.lineTo(62,16); c.lineTo(36,0); c.quadraticCurveTo(-8,25,-58,0); c.fill(); circ(-39,-3,3.5,C.ink); }, .1 * i); }, .5);
+    plate(a[0], a[1], a[2], () => { for (const [x, r] of [[-30,-.5],[28,.45]]) at(x, 2, 1, () => { oval(0,0,27,45,C.deep); oval(0,0,23,41,'#9ccc4a'); oval(0,2,18,34,'#e3ea8c'); x < 0 ? circ(0,12,13,'#7a4222') : circ(0,12,12,'#c9d565'); }, r); for (let i = 0; i < 3; i++) { circ(-20 + i * 20, 57 - (i % 2) * 5, 10, C.red); circ(-20 + i * 20, 57 - (i % 2) * 5, 5, '#f27a55'); } }, .3);
     plate(b[0], b[1], b[2], () => { circ(0,0,60,C.red); circ(0,0,48,'#e8542f'); for (let i = 0; i < 9; i++) circ(Math.cos(i*2.4)*i*4.6, Math.sin(i*2.4)*i*4.6, 5, i%2 ? C.yellow : C.leaf); }, 0);
     const bx = s.wide ? W * .93 : W * .9, by = H * (s.wide ? .74 : .92), br = R * (s.wide ? .23 : .2); circ(bx + 7, by + 9, br, '#0003'); circ(bx, by, br, C.leaf); circ(bx, by, br * .55, C.yellow); for (let i = 0; i < 16; i++) circ(bx + Math.cos(i/16*TAU)*br*.55, by + Math.sin(i/16*TAU)*br*.55, br*.09, C.yellow);
     const steam = lerp(X, s.px, s.on * .18); c.globalAlpha = .55; for (let i = 0; i < 4; i++) { const p = []; for (let j = 0; j < 14; j++) p.push([steam + (i - 1.5) * R * .3 + Math.sin(j * .7 - t * 2 + i) * 9, Y - j * R * .085]); line(p, '#fff', 6); } c.globalAlpha = 1;
@@ -317,7 +334,7 @@ const SCENES = {
     oval(bx, by + 7, u * .4, u * .1, '#0004'); at(bx, by - hop - u * .2, u / 90, () => { circ(0,0,34,C.cream); poly([0,1,2,3,4].map(i => [Math.sin(i*TAU/5)*14,-Math.cos(i*TAU/5)*14]), C.ink); for (let i = 0; i < 5; i++) circ(Math.sin((i+.5)*TAU/5)*29,-Math.cos((i+.5)*TAU/5)*29,5.5,C.ink); }, bx * .02);
   },
   zeimet(s) {
-    const { W, H, u, t } = s, wy = H * (s.wide ? .58 : .64), sx = W * (s.wide ? .68 : .5), R = Math.min(W * .2, H * .19);
+    const { W, H, u, t } = s, wy = H * (s.wide ? .58 : .64), sx = W * (s.wide ? .56 : .3), R = Math.min(W * .2, H * .19);
     circ(sx, wy - R * .35, R, PAT.sun);
     hill(s, [[-.03,.55+.06*!s.wide],[.2,.5+.07*!s.wide],[.42,.545+.06*!s.wide],[.64,.52+.065*!s.wide],[.85,.48+.08*!s.wide],[1.03,.53+.07*!s.wide]], '#5a2a7a');
     c.fillStyle = PAT.dusk; c.fillRect(-2, wy, W + 4, H);
@@ -326,7 +343,14 @@ const SCENES = {
     const lamp = (x, y, k) => wet(x, y, 20 * k, () => { const q = near(s, x + 30 * k, y - 190 * k, u * 4); if (q > .02) { c.globalAlpha = q * .4; circ(x + 38 * k, y - 186 * k, 60 * k, C.yellow); c.globalAlpha = 1; } line([[x,y+20],[x,y-180*k],[x+14*k,y-194*k],[x+38*k,y-194*k]], C.ink, 6*k); box(x + 24*k, y - 196*k, 30*k, 11*k, 4, q > .1 ? C.yellow : C.cream); });
     const hut = (x, y, k) => wet(x, y, 80 * k, () => { for (const d of [-52,0,52]) line([[x+d*k,y+30],[x+d*k,y-66*k]], C.ink, 7*k); c.fillStyle = PAT.clay; c.beginPath(); c.moveTo(x-88*k,y-52*k); c.quadraticCurveTo(x-30*k,y-84*k,x,y-138*k); c.quadraticCurveTo(x+30*k,y-84*k,x+88*k,y-52*k); c.fill(); });
     const dead = (x, y, k) => wet(x, y, 20 * k, () => { line([[x,y+20],[x+4*k,y-80*k],[x-6*k,y-150*k]], C.ink, 9*k); for (const [a,b,d,e] of [[-70,4,-108,34],[-88,3,-130,-38],[-110,0,-160,24],[-128,-4,-172,-22]]) line([[x+b*k,y+a*k],[x+e*k,y+d*k]], C.ink, 5*k); });
-    dead(W * .44, H * .74, u / 58); lamp(W * (s.wide ? .56 : .66), H * .72, u / 66); hut(W * (s.wide ? .82 : .78), H * .79, u / 40); dead(W * .93, H * .88, u / 42); lamp(W * (s.wide ? .3 : .12), H * .83, u / 52); hut(W * (s.wide ? .5 : .3), H * .93, u / 44);
+const hx = W * (s.wide ? .76 : .55), hy = H * (s.wide ? .75 : .77), z = u / (s.wide ? 34 : 40);
+    wet(hx, hy, 165 * z, () => at(hx, hy, z, () => {
+      box(-150,-172,300,240,3,C.cream); box(-150,-172,60,240,0,'#f0d3b0'); box(-160,-184,320,15,3,C.red);
+      box(-72,-226,144,40,4,C.ink); c.fillStyle = C.yellow; c.textAlign = 'center'; c.font = '32px Shrikhand,serif'; c.fillText('Hotel', 0, -195); c.textAlign = 'start';
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = -136 + i * 47, y = -152 + r * 58, q = near(s, hx + (x + 16) * z, hy + (y + 18) * z, u * 3); box(x, y, 34, 38, 3, C.indigo); if (q > .05) { c.globalAlpha = q; box(x, y, 34, 38, 3, C.yellow); c.globalAlpha = 1; } line([[x+17,y+2],[x+17,y+36]], C.cream, 2); if (r < 2) { box(x - 5, y + 34, 44, 5, 1, C.red); for (let j = 0; j < 5; j++) line([[x-3+j*10,y+22],[x-3+j*10,y+35]], C.red, 2); } }
+      box(-150,-9,300,20,0,'#b98a6a');
+    }));
+    dead(W * (s.wide ? .5 : .1), H * .76, u / 54); lamp(W * (s.wide ? .4 : .9), H * .82, u / 56); hut(W * (s.wide ? .53 : .26), H * .92, u / 44); dead(W * .95, H * .9, u / 44);
     glints(s, wy + 30, H, C.orange, 12); ripples(s, wy, C.yellow);
   },
   mutoyi(s) {
@@ -343,9 +367,11 @@ const SCENES = {
     pot(W * (s.wide ? .93 : .88), base - u * .4, k * 1.25, 1); pot(W * (s.wide ? .45 : .14), base - u * .2, k * 1.05, 0);
     at(W * (s.wide ? .69 : .51), base, k * 1.25, () => {
       oval(0,0,150,25,'#0005'); oval(0,-8,146,25,C.cream); oval(0,-11,122,19,'#2356a8'); oval(0,-13,114,16,C.cream);
-      for (let i = 0; i < 16; i++) box(-104 + rnd(i) * 66, -36 + rnd(i + 5) * 22, 35, 8, 2, i % 2 ? C.yellow : '#ffdc78');
-      oval(26,-50,66,42,'#b0561d'); oval(16,-60,50,28,'#d57a2b'); oval(4,-68,25,9,'#efa34e',-.2);
-      for (const d of [0, 1]) at(74 - d * 20, -44 + d * 15, 1, () => { oval(0,0,32,18,'#b0561d'); oval(-4,-5,22,9,'#d57a2b'); line([[26,-2],[47,-9]], C.cream, 8); circ(49,-13,5.5,C.cream); circ(51,-5,5.5,C.cream); }, -.35 + d * .3);
+      for (const [x, y, r] of [[-62,-34,-.35],[-50,-52,-.2],[-38,-70,-.05]]) at(x, y, 1, () => { c.strokeStyle = '#d99a1e'; c.lineWidth = 23; c.lineCap = 'round'; c.beginPath(); c.arc(0,-46,58,.75,2.3); c.stroke(); c.strokeStyle = C.yellow; c.lineWidth = 15; c.beginPath(); c.arc(0,-48,58,.75,2.3); c.stroke(); }, r);
+      oval(34,-60,34,40,C.deep,.3); oval(30,-63,22,29,'#1c7a59',.3);
+      for (const [x, y, r] of [[4,-34,24],[84,-32,22],[60,-22,19]]) { circ(x, y, r, C.red); oval(x - r*.3, y - r*.35, r*.34, r*.22, '#f58a78', -.5); for (let i = 0; i < 5; i++) at(x, y - r*.86, 1, () => oval(6,0,8,2.6,C.leaf), i * 1.26); }
+      for (let i = 0; i < 7; i++) at(-88 + i * 11, -24 + (i % 2) * 5, 1, () => { oval(0,0,17,5.5,i % 2 ? C.leaf : '#3fae5f'); }, -.5 + (i % 3) * .3);
+      for (const [x, y] of [[108,-26],[100,-42]]) { circ(x, y, 13, C.orange); circ(x - 4, y - 4, 4, '#ffb071'); }
     });
     for (let i = 0; i < 3; i++) { const p = []; for (let j = 0; j < 12; j++) p.push([W * (s.wide ? .69 : .51) + (i - 1) * u + Math.sin(j * .7 - t * 2 + i) * 7, base - u * 2.9 - j * u * .23]); c.globalAlpha = .4; line(p, '#fff', 5); c.globalAlpha = 1; }
   },
