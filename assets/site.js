@@ -39,7 +39,7 @@ function scroll() {
     now = n; if (open && open !== stops[n]) shut();
     stops.forEach((s, i) => s.el.inert = i !== n);
     const go = (a, s) => { a.textContent = s ? s.short : ''; if (s) a.href = '#' + s.id; };
-    go($('#step .prev'), stops[n - 1]); go($('#step .next'), stops[n + 1] || { short: 'Pick your places', id: 'places' });
+    go($('#step .prev'), stops[n - 1]); go($('#step .next'), n === 0 ? { short: 'Explore', id: stops[1].id } : stops[n + 1] || { short: 'Pick your places', id: 'places' });
     head.classList.toggle('dark', stops[n].el.dataset.tone === 'dark');
   }
   head.classList.toggle('solid', r.bottom < 60);
