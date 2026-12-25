@@ -77,7 +77,7 @@ const KEY = 'lonely-burundi-trip', places = stops.filter(s => s.el.querySelector
 let trip = []; try { trip = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
 trip = trip.filter(id => places.some(s => s.id === id));
 $('#list').innerHTML = places.map(s => `<li><a href="#${s.id}"></a><button type="button" data-id="${s.id}"></button></li>`).join('');
-all('#list a').forEach((a, i) => a.textContent = places[i].name);
+all('#list a').forEach((a, i) => a.innerHTML = places[i].el.querySelector('h2').innerHTML);
 function show() {
   places.forEach((s, i) => { const on = trip.includes(s.id), a = s.el.querySelector('.add'), b = all('#list button')[i];
     a.setAttribute('aria-pressed', on); a.textContent = on ? 'In my trip' : 'Add to my trip';

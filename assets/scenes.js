@@ -283,13 +283,17 @@ const SCENES = {
       circ(0,-40,42,PAT.sun); c.textAlign = 'center'; c.fillStyle = C.ink; c.font = '700 21px Figtree,sans-serif'; c.fillText('Cash out', 0, 36);
       for (let i = 0; i < 9; i++) box(-39 + (i % 3) * 28, 50 + (i / 3 | 0) * 20, 22, 14, 4, C.cream); c.textAlign = 'start';
     }, .08);
-    const ex = lerp(W * .36, s.px, s.on * .75), ey = lerp(H * .76, Math.max(s.py, H * .5), s.on * .75);
-    for (let i = 0; i < 17; i++) { const q = (t * .11 + i / 17) % 1, x = lerp(px - 40 * k, ex, q) + Math.sin(i * 2 + t) * u * .5, y = lerp(py, ey, q) - Math.sin(q * Math.PI) * u * 2.4 + Math.cos(i * 3 + t) * u * .5;
-      c.globalAlpha = Math.min(1, q * 9, (1 - q) * 7); at(x, y, u / 40, () => { c.scale(1, .55 + .45 * Math.abs(Math.cos(t * 1.5 + i))); box(-34,-17,68,34,3,[C.leaf,C.red,C.indigo,C.orange][i % 4]); box(-29,-12,58,24,2,C.cream); circ(0,0,9,[C.leaf,C.red,C.indigo,C.orange][i % 4]); }, Math.sin(i * 7 + t * .8) * .6); c.globalAlpha = 1; }
-    const bx = W * (s.wide ? .4 : .3), by = H * .92, z = u / 40;
-    person(bx + 4 * z, by, z * 1.12, { i: 0, arm: 'out', top: C.yellow }); umbrella(bx - 34 * z, by, z * 1.55, PAT.orange, Math.sin(t));
-    box(bx - 62 * z, by - 44 * z, 124 * z, 48 * z, 4, PAT.zigy); box(bx - 70 * z, by - 50 * z, 140 * z, 9 * z, 3, C.brown);
-    for (const [d, i] of [[1.0,3],[1.55,4],[2.05,6]]) person(bx + d * 104 * z, by + 6, z * 1.08, { i, wrap: i % 2 ? i : undefined, flip: 1, arm: d < 1.1 ? 'out' : 0 });
+/* the visitor stands wherever the pointer is; the agent runs over from the phone and hands out the cash */
+    const z = u / (s.wide ? 34 : 36), gy = H * (s.wide ? .93 : .9), vx = lerp(W * (s.wide ? .16 : .2), clamp(s.px, W * .08, W * .92), s.on * .9), side = vx < px ? 1 : -1;
+    const q = (t * .16) % 1, run = clamp(q / .5), there = q > .5, ax = lerp(px, vx + side * 78 * z, run), leave = clamp((q - .94) / .06);
+    for (let i = 1; i < 15; i++) { const f = i / 15; if (f < run) oval(lerp(px, vx + side * 78 * z, f), gy + 5, 6 * z, 2.4 * z, C.indigo); }
+    c.globalAlpha = 1 - leave;
+    if (there) person(ax, gy, z * 1.15, { i: 0, top: C.yellow, arm: 'out', flip: side > 0 }); else person(ax, gy, z * 1.15, { i: 0, top: C.yellow, run: t * 11, flip: side > 0 });
+    box(ax - 13 * z, gy - 78 * z, 26 * z, 18 * z, 3, C.red); circ(ax, gy - 69 * z, 5 * z, C.cream); c.globalAlpha = 1;
+    person(vx, gy + 3, z * 1.15, { i: 3, wrap: 2, arm: there ? 'out' : 'up', flip: side < 0 });
+    for (let i = 0; i < 15; i++) { const f = (t * .3 + i / 15) % 1, hx = ax - side * 20 * z, x = lerp(px, hx, f) + Math.sin(i * 2 + t) * u * .4, y = lerp(py, gy - 80 * z, f) - Math.sin(f * Math.PI) * u * 1.6;
+      c.globalAlpha = Math.min(1, f * 9, (1 - f) * 7); at(x, y, u / 46, () => { c.scale(1, .55 + .45 * Math.abs(Math.cos(t * 1.5 + i))); box(-34,-17,68,34,3,[C.leaf,C.red,C.indigo,C.orange][i % 4]); box(-29,-12,58,24,2,C.cream); circ(0,0,9,[C.leaf,C.red,C.indigo,C.orange][i % 4]); }, Math.sin(i * 7 + t * .8) * .6); c.globalAlpha = 1; }
+    if (there) at(vx + side * 38 * z, gy - 84 * z, z * .55, () => { for (let i = 0; i < 4; i++) at(0, 0, 1, () => { box(-8,-44,30,52,3,[C.leaf,C.red,C.indigo,C.orange][i]); box(-4,-40,22,44,2,C.cream); }, (i - 1.5) * .3); });
   },
   lunch(s) {
     const { W, H, u, t } = s, y0 = H * (s.wide ? .3 : .5);

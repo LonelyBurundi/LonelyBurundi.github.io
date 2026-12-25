@@ -29,6 +29,7 @@ article[data-tone=dark]{color:var(--cream)}
 .say>*{pointer-events:auto}
 .say h1{font-size:clamp(34px,min(5vw,8vh),92px)}
 .say h2{font-size:clamp(34px,min(4.6vw,8.6vh),76px)}
+.say h2.long{font-size:clamp(28px,min(3.7vw,6.6vh),60px);line-height:1.04}
 .say p{font-size:clamp(16px,min(1.45vw,2.5vh),21px);line-height:1.4;margin-top:16px;max-width:31em}
 .pin-label{position:absolute;pointer-events:auto;width:0;height:0}
 .pin-label>*{position:absolute;display:block;width:max-content;max-width:210px;background:var(--cream);color:var(--ink);padding:8px 13px;border-radius:12px;text-decoration:none;font-size:15px;line-height:1.2;transform:translateY(-50%)}
@@ -38,6 +39,7 @@ article[data-tone=dark]{color:var(--cream)}
 .pin-label.water>*{background:none;color:var(--cream);font:400 20px/1 Shrikhand,Georgia,serif;transform:translate(-50%,-50%) rotate(84deg);padding:0;white-space:nowrap;max-width:none}
 [data-scene=map] .say p{max-width:23em}
 .pin-label i{font-style:normal}
+.nb{white-space:nowrap}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .how,.go{background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;text-decoration:none}
 [data-tone=dark] .how{background:var(--yellow);color:var(--ink)}
@@ -91,6 +93,7 @@ footer .name{font-size:29px;text-decoration:none;padding:8px 0}footer p{max-widt
   .say{width:auto;right:var(--pad);top:64px}
   .say h1{font-size:clamp(38px,min(11.4vw,8vh),88px)}
   .say h2{font-size:clamp(32px,min(9.4vw,6vh),74px)}
+  .say h2.long{font-size:clamp(25px,min(7.2vw,4.4vh),56px)}
   .say p{font-size:clamp(16px,2.3vw,21px);line-height:1.35;margin-top:10px}
   .do{margin-top:12px}
 }
