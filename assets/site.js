@@ -3,7 +3,7 @@ document.documentElement.classList.add('js');
 const $ = q => document.querySelector(q), all = (q, e = document) => [...e.querySelectorAll(q)];
 const still = matchMedia('(prefers-reduced-motion:reduce)');
 const road = $('#road'), stage = $('#stage'), cv = $('#stage canvas'), head = $('header');
-const stops = all('article').map(el => ({ el, id: el.id, scene: el.dataset.scene, name: el.querySelector('h1,h2').textContent, short: el.dataset.short }));
+const stops = all('#stage article').map(el => ({ el, id: el.id, scene: el.dataset.scene, name: el.querySelector('h1,h2').textContent, short: el.dataset.short }));
 const N = stops.length;
 let W = 0, H = 0, S = 0, prog = 0, now = -1, t = 0, last = 0, open = null, dirty = true;
 const mouse = { x: 0, y: 0, tx: 0, ty: 0, on: 0, want: 0 };
@@ -51,7 +51,7 @@ function scroll() {
     now = n; if (open && open !== stops[n]) shut();
     stops.forEach((s, i) => s.el.inert = i !== n);
     const go = (a, s) => { a.textContent = s ? s.short : ''; if (s) a.href = '#' + s.id; };
-    go($('#step .prev'), stops[n - 1]); go($('#step .next'), n === 0 ? { short: 'Explore', id: stops[1].id } : stops[n + 1] || { short: 'Pick your places', id: 'places' });
+    go($('#step .prev'), stops[n - 1]); go($('#step .next'), n === 0 ? { short: 'Explore', id: stops[1].id } : stops[n + 1] || { short: 'The classics', id: 'classics' });
     head.classList.toggle('dark', stops[n].el.dataset.tone === 'dark');
   }
   head.classList.toggle('solid', r.bottom < 60);
@@ -90,12 +90,31 @@ addEventListener('keydown', e => {
   if (stops[Math.round(prog) + d]) { e.preventDefault(); turn(d); }
 });
 
+/* the postcards: drawn once when they come near, and moving while the pointer is on them */
+const cards = all('.card').map(el => ({ el, id: el.id, name: el.querySelector('h3').textContent, cv: el.querySelector('canvas'), t: 1 }));
+function draw(k, px = -1e4, py = -1e4, on = 0) {
+  const W = k.cv.clientWidth, H = k.cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!W) return;
+  if (k.cv.width !== Math.round(W * d)) { k.cv.width = Math.round(W * d); k.cv.height = Math.round(H * d); }
+  const keep = c; c = k.cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); c.save();
+  const s = SKIES[k.cv.dataset.draw]; if (s) { const g = c.createLinearGradient(0, 0, 0, H * .7); g.addColorStop(0, s[0]); g.addColorStop(1, s[1]); c.fillStyle = g; c.fillRect(0, 0, W, H); }
+  SCENES[k.cv.dataset.draw]({ W, H, foot: 0, u: Math.min(W / 24, H / 15), wide: true, t: k.t, px, py, on }); c.restore(); c = keep;
+}
+const near1 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const k = cards.find(k => k.cv === e.target); draw(k); } }), { rootMargin: '300px' });
+cards.forEach(k => { if (!k.cv) return; near1.observe(k.cv); let run = 0, p = [0, 0], was = 0;
+  const step = ms => { if (!run) return; k.t += Math.min(.05, (ms - was) / 1000 || 0); was = ms; draw(k, p[0], p[1], 1); requestAnimationFrame(step); };
+  k.cv.addEventListener('pointermove', e => { const r = k.cv.getBoundingClientRect(); p = [e.clientX - r.left, e.clientY - r.top]; if (still.matches || run) return; run = 1; was = performance.now(); requestAnimationFrame(step); });
+  for (const n of ['pointerleave', 'pointercancel']) k.cv.addEventListener(n, () => { run = 0; draw(k); }); });
+document.fonts?.ready.then(() => cards.forEach(k => k.cv?.width > 300 && draw(k)));
+addEventListener('resize', () => cards.forEach(k => k.cv && draw(k)));
+/* each card leans towards the pointer */
+if (!still.matches && matchMedia('(hover:hover)').matches) cards.forEach(({ el }) => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--y', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); el.addEventListener('pointerleave', () => { el.style.removeProperty('--x'); el.style.removeProperty('--y'); }); });
+
 /* my trip: remembered in this browser only */
-const KEY = 'lonely-burundi-trip', places = stops.filter(s => s.el.querySelector('.add'));
+const KEY = 'lonely-burundi-trip', places = [...stops, ...cards].filter(s => s.el.querySelector('.add')), title = s => s.el.querySelector('h2,h3');
 let trip = []; try { trip = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
 trip = trip.filter(id => places.some(s => s.id === id));
 $('#list').innerHTML = places.map(s => `<li><a href="#${s.id}"></a><button type="button" data-id="${s.id}"></button></li>`).join('');
-all('#list a').forEach((a, i) => a.innerHTML = places[i].el.querySelector('h2').innerHTML);
+all('#list a').forEach((a, i) => a.innerHTML = title(places[i]).innerHTML);
 function show() {
   places.forEach((s, i) => { const on = trip.includes(s.id), a = s.el.querySelector('.add'), b = all('#list button')[i];
     a.setAttribute('aria-pressed', on); a.textContent = on ? 'In my trip' : 'Add to my trip';
