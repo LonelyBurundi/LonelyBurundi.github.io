@@ -70,7 +70,7 @@ article[data-tone=dark]{color:var(--cream)}
 .card:nth-child(3n+2){--lean:1deg}.card:nth-child(3n){--lean:-.5deg}.card:nth-child(4n){--lean:1.5deg}
 .pic{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--indigo)}
 .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.credit{font-size:13px;line-height:1.35;margin-top:6px}
+.credit{font-size:13px;font-size:min(13px,5cqw);line-height:1.35;margin-top:6px;white-space:nowrap}
 .card h3{font:400 clamp(25px,2.1vw,32px)/1.08 Shrikhand,Georgia,serif;margin:18px 8px 0;text-wrap:balance}
 .card .area{margin:6px 8px 0}
 .card blockquote{margin:16px 8px 0;font-size:19px;line-height:1.42}
@@ -78,7 +78,7 @@ article[data-tone=dark]{color:var(--cream)}
 .card details{margin:16px 8px 0}
 .card summary{cursor:pointer;font-weight:700;padding:11px 0;text-decoration:underline;text-underline-offset:4px}
 .card summary:hover{color:var(--red)}
-.card figure{margin:6px 0 16px}.card figure img{display:block;width:100%;height:auto}
+.card figure{container-type:inline-size;margin:6px 0 16px}.card figure img{display:block;width:100%;height:auto}
 .card dl{margin:14px 0 0}.card dt{font-weight:700}.card dd{margin:2px 0 12px;overflow-wrap:anywhere}
 .card .add{background:var(--ink);color:var(--cream);margin:10px 8px 0}.card .add:hover,.card .add[aria-pressed=true]{background:var(--red);color:#fff}
 
