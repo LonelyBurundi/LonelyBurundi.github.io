@@ -95,6 +95,7 @@ article[data-tone=dark]{color:var(--cream)}
 .rsvp{margin-top:18px;font-size:17px}.rsvp span{display:inline-block;margin:0 8px 6px 0}.rsvp b{display:inline-block;background:var(--fg);color:var(--bg);border-radius:9px;padding:1px 9px;margin-right:3px}
 .invite details{margin-top:20px;max-width:38em}.invite summary{cursor:pointer;font-weight:700;padding:11px 0;width:max-content;text-decoration:underline;text-underline-offset:4px}
 .invite dl{margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 26px}.invite dt{font-weight:700}.invite dd{margin:2px 0 0}
+.how-to{margin-top:18px}.chat{list-style:none;margin:12px 0 22px;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.chat li{background:var(--cream);color:var(--ink);border-radius:20px 20px 20px 4px;padding:9px 17px;max-width:88%;font-size:16px;line-height:1.3}.chat b{display:block;font:400 22px/1.15 Shrikhand,Georgia,serif}.chat .you{align-self:flex-end;background:var(--yellow);border-radius:20px 20px 4px 20px}
 .invite :focus-visible{outline-color:var(--fg)}
 #eat{--bg:#fff6e0;--fg:#181338}#drums{--bg:#c81f39;--fg:#fff}#dance{--bg:#bfe8df;--fg:#181338}#wedding{--bg:#ffc425;--fg:#181338}#visit{--bg:#0b5341;--fg:#fff6e0}#talk{--bg:#1d2464;--fg:#fff6e0}
 
