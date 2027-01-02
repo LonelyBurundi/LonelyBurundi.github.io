@@ -90,8 +90,8 @@ addEventListener('keydown', e => {
   if (stops[Math.round(prog) + d]) { e.preventDefault(); turn(d); }
 });
 
-/* the postcards: drawn once when they come near, and moving while the pointer is on them */
-const cards = all('.card').map(el => ({ el, id: el.id, name: el.querySelector('h3').textContent, cv: el.querySelector('canvas'), t: 1 }));
+/* the postcards and invitations: drawn once when they come near, and moving while the pointer is on them */
+const cards = all('.card,.invite').map(el => ({ el, id: el.id, name: el.querySelector('h3').textContent, cv: el.querySelector('canvas'), t: 1 }));
 function draw(k, px = -1e4, py = -1e4, on = 0) {
   const W = k.cv.clientWidth, H = k.cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!W) return;
   if (k.cv.width !== Math.round(W * d)) { k.cv.width = Math.round(W * d); k.cv.height = Math.round(H * d); }
@@ -107,7 +107,7 @@ cards.forEach(k => { if (!k.cv) return; near1.observe(k.cv); let run = 0, p = [0
 document.fonts?.ready.then(() => cards.forEach(k => k.cv?.width > 300 && draw(k)));
 addEventListener('resize', () => cards.forEach(k => k.cv && draw(k)));
 /* each card leans towards the pointer */
-if (!still.matches && matchMedia('(hover:hover)').matches) cards.forEach(({ el }) => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--y', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); el.addEventListener('pointerleave', () => { el.style.removeProperty('--x'); el.style.removeProperty('--y'); }); });
+if (!still.matches && matchMedia('(hover:hover)').matches) cards.filter(k => k.el.matches('.card')).forEach(({ el }) => { el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); el.style.setProperty('--x', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--y', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); el.addEventListener('pointerleave', () => { el.style.removeProperty('--x'); el.style.removeProperty('--y'); }); });
 
 /* my trip: remembered in this browser only */
 const KEY = 'lonely-burundi-trip', places = [...stops, ...cards].filter(s => s.el.querySelector('.add')), title = s => s.el.querySelector('h2,h3');
